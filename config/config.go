@@ -9,6 +9,7 @@ import (
 
 var VaultToken string
 var VaultAddress string
+var VaultAuthMountPath string
 
 func LoadConfig() {
 	err := godotenv.Load()
@@ -25,4 +26,6 @@ func LoadConfig() {
 	if VaultAddress == "" {
 		log.Fatalf("VAULT_ADDRESS não foi definido no arquivo .env")
 	}
+
+	VaultAuthMountPath = os.Getenv("VAULT_AUTH_MOUNT_PATH")
 }
