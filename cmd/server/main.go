@@ -23,6 +23,9 @@ func main() {
 	router.HandleFunc("/createUserStructure", handler.CreateUserStructureHandler).Methods("POST")
 	router.HandleFunc("/listUsersPermissions", handler.ListUsersPermissionsHandler).Methods("GET")
 	router.HandleFunc("/listUsersPermissionsTable", handler.ListUsersPermissionsTableHandler).Methods("GET")
+	router.HandleFunc("/searchKey", handler.SearchKeyHandler).Methods("GET", "POST")
+	router.HandleFunc("/searchPath", handler.SearchPathHandler).Methods("GET", "POST")
+	router.HandleFunc("/searchValue", handler.SearchValueHandler).Methods("GET", "POST")
 
 	log.Printf("Iniciando servidor na porta 8080...")
 	log.Fatal(http.ListenAndServe(":8080", router))
